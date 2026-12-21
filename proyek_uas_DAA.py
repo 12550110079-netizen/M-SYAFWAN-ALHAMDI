@@ -8,9 +8,7 @@ from collections import defaultdict
 # Tingkatkan batas rekursi Python untuk pengujian data menengah
 sys.setrecursionlimit(5000)
 
-# ==========================================
-# 1. ALGORITMA RUTE: GREEDY (DIJKSTRA)
-# ==========================================
+
 def greedy_dijkstra(adj, start, target):
     dist = {start: 0.0}
     pq = [(0.0, start)]
@@ -28,9 +26,7 @@ def greedy_dijkstra(adj, start, target):
                 heapq.heappush(pq, (new_cost, v))
     return float('inf'), 0
 
-# ==========================================
-# 2. ALGORITMA RUTE: DIVIDE AND CONQUER
-# ==========================================
+
 def dc_route(adj, nodes_list, start, target, depth=1, max_depth=[1]):
     if depth > max_depth[0]:
         max_depth[0] = depth
@@ -75,9 +71,7 @@ def dc_route(adj, nodes_list, start, target, depth=1, max_depth=[1]):
             
     return best_cost
 
-# ==========================================
-# 3. ALGORITMA BARANG: DYNAMIC PROGRAMMING
-# ==========================================
+
 def dp_knapsack(weights, values, W):
     n = len(weights)
     # Menggunakan tabel 2D (atau 1D teroptimasi jika memori terbatas)
@@ -92,9 +86,7 @@ def dp_knapsack(weights, values, W):
                 dp[i][w] = dp[i - 1][w]
     return dp[n][W], 0
 
-# ==========================================
-# 4. ALGORITMA BARANG: BACKTRACKING
-# ==========================================
+
 def backtracking_knapsack(weights, values, W, time_limit_s=5.0):
     n = len(weights)
     best = [0]
@@ -119,9 +111,7 @@ def backtracking_knapsack(weights, values, W, time_limit_s=5.0):
     dfs(0, 0, 0, 1)
     return best[0], max_depth[0]
 
-# ==========================================
-# FUNGSI PENGUKURAN (PROFILING)
-# ==========================================
+
 def measure(func, *args):
     tracemalloc.start()
     t0 = time.perf_counter()
